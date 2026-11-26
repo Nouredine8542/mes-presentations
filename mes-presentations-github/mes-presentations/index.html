@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultez en ligne des supports de formation en marketing digital, infographie et montage audiovisuel.">
+  <title>Bibliothèque de formations | Nouredine</title>
+  <style>
+    :root { --navy:#101b35; --blue:#2457d6; --pale:#f3f6fc; --text:#1d2940; --muted:#68758c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; background:var(--pale); color:var(--text); }
+    header { background:linear-gradient(130deg,#101b35,#244b9b); color:white; padding:58px 22px 66px; text-align:center; }
+    .eyebrow { text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:700; color:#b9ccff; }
+    h1 { margin:14px 0 12px; font-size:clamp(28px,5vw,44px); }
+    header p { max-width:680px; margin:0 auto; color:#e1e9ff; line-height:1.7; }
+    main { width:min(1060px,92%); margin:-28px auto 60px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:white; border-radius:16px; padding:25px; box-shadow:0 12px 35px rgba(20,38,75,.08); display:flex; flex-direction:column; min-height:255px; }
+    .icon { width:48px; height:48px; display:grid; place-items:center; border-radius:13px; background:#edf2ff; color:var(--blue); font-size:23px; }
+    .card h2 { font-size:19px; line-height:1.4; margin:18px 0 9px; }
+    .card p { color:var(--muted); line-height:1.6; font-size:14px; margin:0 0 22px; flex:1; }
+    button { border:0; border-radius:9px; padding:13px 16px; background:var(--blue); color:white; font-weight:700; font-size:14px; cursor:pointer; }
+    button:hover { background:#1745b7; }
+    .hint { text-align:center; color:var(--muted); font-size:13px; margin:25px 0 0; line-height:1.6; }
+    footer { background:#101b35; color:#dce5fb; text-align:center; padding:22px 15px; font-size:13px; }
+    footer strong { color:white; }
+    .modal { display:none; position:fixed; inset:0; z-index:5; background:rgba(7,14,29,.88); padding:18px; }
+    .modal.open { display:flex; flex-direction:column; }
+    .modalbar { display:flex; align-items:center; justify-content:space-between; color:white; gap:15px; padding:2px 2px 14px; }
+    .modalbar h2 { font-size:16px; margin:0; }
+    .close { background:#fff; color:#17213a; padding:9px 14px; }
+    iframe { width:100%; flex:1; min-height:300px; border:0; border-radius:10px; background:white; }
+    @media(max-width:600px) { header { padding-top:42px; } .card { min-height:230px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Espace de consultation</div>
+    <h1>Bibliothèque de formations</h1>
+    <p>Retrouvez les supports pédagogiques et consultez les présentations directement depuis votre navigateur.</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Supports de formation">
+      <article class="card">
+        <div class="icon">📈</div>
+        <h2>Module de formation : Marketing digital</h2>
+        <p>Comprendre, appliquer et mesurer une stratégie digitale performante.</p>
+        <button onclick="openPresentation('marketing-digital.pptx','Marketing digital')">Consulter le document</button>
+      </article>
+      <article class="card">
+        <div class="icon">🎨</div>
+        <h2>Formation en infographie – Photoshop</h2>
+        <p>Découvrir les outils essentiels de Photoshop et réaliser un projet concret.</p>
+        <button onclick="openPresentation('formation-infographie-photoshop.pptx','Infographie – Photoshop')">Consulter le document</button>
+      </article>
+      <article class="card">
+        <div class="icon">🎬</div>
+        <h2>Formation montage audiovisuel</h2>
+        <p>Apprendre le montage vidéo avec InShot et découvrir Premiere Pro.</p>
+        <button onclick="openPresentation('formation-montage-audiovisuel.pptx','Montage audiovisuel')">Consulter le document</button>
+      </article>
+    </section>
+    <p class="hint">Les présentations s’ouvrent dans une visionneuse en ligne. Une connexion Internet est nécessaire.</p>
+  </main>
+
+  <footer>Réalisé par <strong>Nouredine</strong> · Tous droits réservés</footer>
+
+  <div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Visionneuse de présentation">
+    <div class="modalbar">
+      <h2 id="viewerTitle">Présentation</h2>
+      <button class="close" onclick="closePresentation()">Fermer ✕</button>
+    </div>
+    <iframe id="officeFrame" title="Présentation PowerPoint" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    function openPresentation(filename, title) {
+      const fileUrl = new URL('presentations/' + filename, window.location.href).href;
+      const viewerUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fileUrl);
+      document.getElementById('viewerTitle').textContent = title;
+      document.getElementById('officeFrame').src = viewerUrl;
+      document.getElementById('viewer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePresentation() {
+      document.getElementById('viewer').classList.remove('open');
+      document.getElementById('officeFrame').src = '';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePresentation(); });
+  </script>
+</body>
+</html>
